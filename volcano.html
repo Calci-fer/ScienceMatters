@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Volcano — GLOBE | Volcanology & Earth's Fiery Forces</title>
+<meta name="description" content="Explore the science of volcanoes — types, eruption mechanics, an interactive eruption simulator, famous eruptions, and tectonic plate concepts."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🌋</text></svg>"/>
+<link rel="stylesheet" href="volcano.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="vc-nav" id="vcNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <span>🌋</span><span class="logo-text">GLOBE</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">🌍 Earth</a>
+      <a href="solar-system.html">🪐 Solar System</a>
+      <a href="periodic-table.html">⚗️ Periodic Table</a>
+      <a href="physics.html">⚡ Physics</a>
+      <a href="microscope.html">🔬 Microscope</a>
+      <a href="#hero" class="active">🌋 Volcano</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">🌍 Earth</a>
+    <a href="solar-system.html" onclick="closeMobileMenu()">🪐 Solar System</a>
+    <a href="periodic-table.html" onclick="closeMobileMenu()">⚗️ Periodic Table</a>
+    <a href="physics.html" onclick="closeMobileMenu()">⚡ Physics</a>
+    <a href="microscope.html" onclick="closeMobileMenu()">🔬 Microscope</a>
+    <a href="#hero" onclick="closeMobileMenu()">🌋 Volcano</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="vc-hero" id="hero">
+  <div class="vc-hero-bg" id="vcHeroBg"></div>
+  <div class="vc-hero-content">
+    <div class="vc-hero-icon">🌋</div>
+    <h1 class="vc-hero-title">Earth's Most <span class="gradient-text">Powerful Force</span></h1>
+    <p class="vc-hero-sub">Volcanoes are windows into Earth's molten interior. They destroy and create — forming new land, releasing minerals, shaping climates, and powering ecosystems. Discover the science behind the fire.</p>
+    <div class="vc-hero-stats">
+      <div class="vhstat"><span class="vhstat-n">1,500+</span><span class="vhstat-l">Active Volcanoes</span></div>
+      <div class="vhstat-div"></div>
+      <div class="vhstat"><span class="vhstat-n">1,200°C</span><span class="vhstat-l">Lava Temp</span></div>
+      <div class="vhstat-div"></div>
+      <div class="vhstat"><span class="vhstat-n">80%</span><span class="vhstat-l">Ocean Floor is Volcanic</span></div>
+      <div class="vhstat-div"></div>
+      <div class="vhstat"><span class="vhstat-n">Km/h 400+</span><span class="vhstat-l">Pyroclastic Speeds</span></div>
+    </div>
+    <a class="vc-cta" href="#types">Explore Volcanology ↓</a>
+  </div>
+</section>
+
+<!-- VOLCANO TYPES -->
+<section class="vc-section" id="types">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🏔️</div>
+      <h2 class="section-title">Types of Volcanoes</h2>
+      <p class="section-sub">Four distinct forms shaped by the viscosity of magma and the style of eruption</p>
+    </div>
+    <div class="types-grid" id="typesGrid"></div>
+  </div>
+</section>
+
+<!-- ERUPTION SIMULATOR -->
+<section class="vc-section sim-section" id="simulator">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🎮</div>
+      <h2 class="section-title">Eruption Simulator</h2>
+      <p class="section-sub">Adjust magma viscosity and gas content to see how eruption style changes</p>
+    </div>
+    <div class="sim-layout">
+      <div class="sim-controls">
+        <div class="control-group">
+          <label>Magma Viscosity <span id="viscosityLabel">Medium</span></label>
+          <input type="range" id="viscositySlider" min="1" max="3" step="1" value="2"/>
+          <div class="preset-row">
+            <button class="preset-btn active" data-v="1">Basaltic</button>
+            <button class="preset-btn" data-v="2">Andesitic</button>
+            <button class="preset-btn" data-v="3">Rhyolitic</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Gas Content <span id="gasLabel">50%</span></label>
+          <input type="range" id="gasSlider" min="10" max="90" step="5" value="50"/>
+        </div>
+        <div class="control-group">
+          <label>Eruption Rate <span id="rateLabel">Medium</span></label>
+          <input type="range" id="rateSlider" min="1" max="5" step="1" value="3"/>
+        </div>
+        <div class="sim-buttons">
+          <button class="btn-erupt" id="btnErupt">🌋 Erupt!</button>
+          <button class="btn-reset" id="btnReset">↺ Reset</button>
+        </div>
+        <div class="eruption-type-display" id="eruptionTypeDisplay">
+          <div class="etd-title">Eruption Style</div>
+          <div class="etd-name" id="etdName">Hawaiian</div>
+          <div class="etd-desc" id="etdDesc">Gentle, effusive lava flows. Low viscosity allows gas to escape freely — relatively calm with spectacular lava fountains.</div>
+          <div class="etd-vei" id="etdVei">VEI: 0–1</div>
+        </div>
+      </div>
+      <div class="sim-canvas-wrap">
+        <canvas id="volcanoCanvas" width="380" height="500"></canvas>
+        <div class="sim-stats">
+          <div class="sstat"><span class="sstat-l">Lava Temp</span><span class="sstat-v" id="statTemp">1200°C</span></div>
+          <div class="sstat"><span class="sstat-l">Plume Height</span><span class="sstat-v" id="statPlume">1 km</span></div>
+          <div class="sstat"><span class="sstat-l">Danger Zone</span><span class="sstat-v" id="statDanger">Low</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERUPTION ANATOMY -->
+<section class="vc-section" id="anatomy">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🔍</div>
+      <h2 class="section-title">Anatomy of a Volcano</h2>
+      <p class="section-sub">The key structural components that make a volcano work</p>
+    </div>
+    <div class="anatomy-grid" id="anatomyGrid"></div>
+  </div>
+</section>
+
+<!-- FAMOUS ERUPTIONS -->
+<section class="vc-section" id="eruptions">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">📜</div>
+      <h2 class="section-title">Famous Eruptions in History</h2>
+      <p class="section-sub">Events that shaped landscapes, civilisations, and Earth's climate</p>
+    </div>
+    <div class="eruptions-grid" id="eruptionsGrid"></div>
+  </div>
+</section>
+
+<!-- TECTONIC CONTEXT -->
+<section class="vc-section plate-section" id="tectonics">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🌐</div>
+      <h2 class="section-title">Volcanoes & Plate Tectonics</h2>
+      <p class="section-sub">Most volcanoes occur where tectonic plates meet or pull apart</p>
+    </div>
+    <div class="tectonic-cards" id="tectonicCards"></div>
+  </div>
+</section>
+
+<!-- PHILIPPINE VOLCANOES -->
+<section class="vc-section ph-section" id="philippines">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🇵🇭</div>
+      <h2 class="section-title">Volcanoes of the Philippines</h2>
+      <p class="section-sub">The Philippines sits on the Pacific Ring of Fire — home to 24 active and potentially active volcanoes monitored by PHIVOLCS</p>
+    </div>
+
+    <!-- PH Hero Stats Bar -->
+    <div class="ph-stats-bar">
+      <div class="ph-stat"><span class="ph-stat-n">24</span><span class="ph-stat-l">Monitored Volcanoes</span></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><span class="ph-stat-n">7</span><span class="ph-stat-l">Active</span></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><span class="ph-stat-n">2,954 m</span><span class="ph-stat-l">Highest (Mt. Apo)</span></div>
+      <div class="ph-stat-div"></div>
+      <div class="ph-stat"><span class="ph-stat-n">Ring of Fire</span><span class="ph-stat-l">Tectonic Setting</span></div>
+    </div>
+
+    <!-- Alert Level Legend -->
+    <div class="ph-legend">
+      <div class="ph-legend-title">PHIVOLCS Alert Levels</div>
+      <div class="ph-legend-items">
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#26de8122;border-color:#26de8155;color:#26de81">Level 0</span> Low-level unrest</div>
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#f59e0b22;border-color:#f59e0b55;color:#f59e0b">Level 1</span> Abnormal unrest</div>
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#ff5e1a22;border-color:#ff5e1a55;color:#ff5e1a">Level 2</span> Increasing unrest</div>
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#e6394622;border-color:#e6394655;color:#e63946">Level 3</span> Magmatic unrest</div>
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#9b222622;border-color:#9b222655;color:#9b2226">Level 4</span> Intense unrest</div>
+        <div class="ph-legend-item"><span class="ph-lbadge" style="background:#6a013622;border-color:#6a013655;color:#d76b8a">Level 5</span> Eruption in progress</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="ph-controls">
+      <div class="ph-filter-row">
+        <button class="ph-filter-btn active" data-filter="all">All Volcanoes</button>
+        <button class="ph-filter-btn" data-filter="active">Active</button>
+        <button class="ph-filter-btn" data-filter="restless">Restless</button>
+        <button class="ph-filter-btn" data-filter="potentially active">Potentially Active</button>
+      </div>
+      <div class="ph-search-row">
+        <input type="search" id="phSearch" class="ph-search" placeholder="🔍 Search by name, island, province…"/>
+        <select id="phSort" class="ph-sort">
+          <option value="alert">Sort: Alert Level</option>
+          <option value="elevation">Sort: Elevation</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ph-count" id="phVolcanoCount">24 volcanoes shown</div>
+    <div class="ph-volcano-grid" id="phVolcanoGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="vc-footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">🌋 <strong>GLOBE</strong></a>
+    <p class="footer-tagline">From the core of the Earth to the edge of the cosmos — every force, explored.</p>
+    <p class="footer-credit">Volcanology content based on USGS, Smithsonian Global Volcanism Program, and Oxford Earth Sciences.</p>
+  </div>
+</footer>
+
+<script src="volcano.js"></script>
+</body>
+</html>

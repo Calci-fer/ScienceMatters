@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Physics — GLOBE | Conservation of Mechanical Energy</title>
+<meta name="description" content="Explore the Law of Conservation of Mechanical Energy — interactive simulator, formulas, real-world examples, and key physics concepts."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>⚡</text></svg>"/>
+<link rel="stylesheet" href="physics.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="ph-nav" id="phNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <span>🌍</span><span class="logo-text">GLOBE</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">🌍 Earth</a>
+      <a href="solar-system.html">🪐 Solar System</a>
+      <a href="periodic-table.html">⚗️ Periodic Table</a>
+      <a href="microscope.html">🔬 Microscope</a>
+      <a href="volcano.html">🌋 Volcano</a>
+      <a href="#intro" class="active">⚡ Physics</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">🌍 Earth</a>
+    <a href="solar-system.html" onclick="closeMobileMenu()">🪐 Solar System</a>
+    <a href="periodic-table.html" onclick="closeMobileMenu()">⚗️ Periodic Table</a>
+    <a href="microscope.html" onclick="closeMobileMenu()">🔬 Microscope</a>
+    <a href="volcano.html" onclick="closeMobileMenu()">🌋 Volcano</a>
+    <a href="#intro" onclick="closeMobileMenu()">⚡ Physics</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="ph-hero" id="home">
+  <div class="ph-hero-bg" id="phHeroBg"></div>
+  <div class="ph-hero-content">
+    <div class="ph-hero-icon" id="heroIcon">⚡</div>
+    <h1 class="ph-hero-title">Conservation of <span class="gradient-text">Mechanical Energy</span></h1>
+    <p class="ph-hero-sub">The total mechanical energy of a system stays constant when only conservative forces act — energy simply transforms between kinetic and potential forms.</p>
+    <div class="ph-hero-equation">
+      <span class="eq-part ke">KE</span>
+      <span class="eq-op">+</span>
+      <span class="eq-part pe">PE</span>
+      <span class="eq-op">=</span>
+      <span class="eq-const">E<sub>total</sub> = constant</span>
+    </div>
+    <a class="ph-cta" href="#simulator">Try the Simulator ↓</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="ph-section" id="intro">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">📚</div>
+      <h2 class="section-title">The Law Explained</h2>
+      <p class="section-sub">Energy cannot be created or destroyed — only transformed</p>
+    </div>
+    <div class="concepts-grid">
+      <div class="concept-card ke-card">
+        <div class="concept-icon">🏃</div>
+        <h3>Kinetic Energy (KE)</h3>
+        <div class="formula">KE = ½mv²</div>
+        <p>Energy of motion. Every moving object possesses kinetic energy proportional to its mass and the <strong>square</strong> of its speed. Doubling speed quadruples KE.</p>
+        <div class="formula-breakdown">
+          <span class="fb-item"><span class="fb-var">m</span> = mass (kg)</span>
+          <span class="fb-item"><span class="fb-var">v</span> = velocity (m/s)</span>
+        </div>
+      </div>
+      <div class="concept-card pe-card">
+        <div class="concept-icon">⬆️</div>
+        <h3>Gravitational PE (GPE)</h3>
+        <div class="formula">PE = mgh</div>
+        <p>Energy stored by height. An object lifted against gravity gains potential energy that can be released as it falls, converting back to kinetic energy.</p>
+        <div class="formula-breakdown">
+          <span class="fb-item"><span class="fb-var">m</span> = mass (kg)</span>
+          <span class="fb-item"><span class="fb-var">g</span> = 9.81 m/s²</span>
+          <span class="fb-item"><span class="fb-var">h</span> = height (m)</span>
+        </div>
+      </div>
+      <div class="concept-card total-card">
+        <div class="concept-icon">⚖️</div>
+        <h3>Total Mechanical Energy</h3>
+        <div class="formula">E = KE + PE = constant</div>
+        <p>When friction and air resistance are absent, the sum of KE and PE never changes. As PE decreases, KE increases — and vice versa — perfectly.</p>
+        <div class="formula-breakdown">
+          <span class="fb-item"><span class="fb-var">E</span> = Total mechanical energy (J)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="ph-section sim-section" id="simulator">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🎮</div>
+      <h2 class="section-title">Interactive Simulator</h2>
+      <p class="section-sub">Drop a ball from any height and watch energy transform in real time</p>
+    </div>
+    <div class="sim-layout">
+      <!-- Controls -->
+      <div class="sim-controls">
+        <div class="control-group">
+          <label>Mass <span id="massVal">2.0</span> kg</label>
+          <input type="range" id="massSlider" min="0.5" max="10" step="0.5" value="2"/>
+        </div>
+        <div class="control-group">
+          <label>Drop Height <span id="heightVal">20</span> m</label>
+          <input type="range" id="heightSlider" min="5" max="50" step="1" value="20"/>
+        </div>
+        <div class="control-group">
+          <label>Gravity <span id="gravityVal">9.81</span> m/s²</label>
+          <input type="range" id="gravitySlider" min="1.6" max="24.8" step="0.1" value="9.81"/>
+          <div class="gravity-presets">
+            <button class="gp-btn" data-g="1.6">🌙 Moon</button>
+            <button class="gp-btn" data-g="9.81">🌍 Earth</button>
+            <button class="gp-btn" data-g="3.72">🔴 Mars</button>
+            <button class="gp-btn" data-g="24.8">🪐 Jupiter</button>
+          </div>
+        </div>
+        <div class="sim-buttons">
+          <button class="btn-drop" id="btnDrop">▶ Drop Ball</button>
+          <button class="btn-reset" id="btnReset">↺ Reset</button>
+        </div>
+        <!-- Energy readout -->
+        <div class="energy-readout">
+          <div class="er-row">
+            <span class="er-label ke-label">Kinetic Energy</span>
+            <span class="er-value" id="keValue">0.0 J</span>
+          </div>
+          <div class="er-bar-wrap"><div class="er-bar ke-bar" id="keBar" style="width:0%"></div></div>
+          <div class="er-row" style="margin-top:10px">
+            <span class="er-label pe-label">Potential Energy</span>
+            <span class="er-value" id="peValue">392.4 J</span>
+          </div>
+          <div class="er-bar-wrap"><div class="er-bar pe-bar" id="peBar" style="width:100%"></div></div>
+          <div class="er-total">
+            <span>Total Mechanical Energy:</span>
+            <span class="er-total-val" id="totalValue">392.4 J</span>
+          </div>
+        </div>
+      </div>
+      <!-- Canvas animation -->
+      <div class="sim-canvas-wrap">
+        <canvas id="simCanvas" width="340" height="480"></canvas>
+        <div class="sim-stats">
+          <div class="sstat"><span class="sstat-l">Height</span><span class="sstat-v" id="statHeight">20.0 m</span></div>
+          <div class="sstat"><span class="sstat-l">Velocity</span><span class="sstat-v" id="statVelocity">0.0 m/s</span></div>
+          <div class="sstat"><span class="sstat-l">Time</span><span class="sstat-v" id="statTime">0.0 s</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL WORLD EXAMPLES -->
+<section class="ph-section" id="examples">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🌍</div>
+      <h2 class="section-title">Real-World Examples</h2>
+      <p class="section-sub">Energy conservation is everywhere in nature and engineering</p>
+    </div>
+    <div class="examples-grid" id="examplesGrid"></div>
+  </div>
+</section>
+
+<!-- KEY PRINCIPLES -->
+<section class="ph-section" id="principles">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">📐</div>
+      <h2 class="section-title">Key Principles & Derivations</h2>
+      <p class="section-sub">The mathematical foundation of conservation of energy</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="pc-number">1</div>
+        <h3>Work-Energy Theorem</h3>
+        <div class="pc-formula">W<sub>net</sub> = ΔKE = KE<sub>f</sub> − KE<sub>i</sub></div>
+        <p>The net work done on an object equals the change in its kinetic energy. This is the foundation from which conservation of energy is derived.</p>
+      </div>
+      <div class="principle-card">
+        <div class="pc-number">2</div>
+        <h3>Conservative Forces</h3>
+        <div class="pc-formula">W<sub>conservative</sub> = −ΔPE</div>
+        <p>Gravity and spring forces are conservative — work done by them is path-independent and stored as potential energy, fully recoverable.</p>
+      </div>
+      <div class="principle-card">
+        <div class="pc-number">3</div>
+        <h3>Conservation Statement</h3>
+        <div class="pc-formula">KE<sub>i</sub> + PE<sub>i</sub> = KE<sub>f</sub> + PE<sub>f</sub></div>
+        <p>In a frictionless isolated system, the total mechanical energy at any initial state equals the total at any final state — it is invariant.</p>
+      </div>
+      <div class="principle-card">
+        <div class="pc-number">4</div>
+        <h3>Velocity at Any Height</h3>
+        <div class="pc-formula">v = √(2g(h<sub>0</sub> − h))</div>
+        <p>For a falling object released from rest at height h₀, this formula gives the velocity at any lower height h — derived directly from energy conservation.</p>
+      </div>
+      <div class="principle-card">
+        <div class="pc-number">5</div>
+        <h3>Spring (Elastic) PE</h3>
+        <div class="pc-formula">PE<sub>spring</sub> = ½kx²</div>
+        <p>A compressed or stretched spring stores elastic potential energy (k = spring constant, x = displacement). At release, all PE converts to KE.</p>
+      </div>
+      <div class="principle-card">
+        <div class="pc-number">6</div>
+        <h3>When Friction Acts</h3>
+        <div class="pc-formula">ΔE<sub>mech</sub> = −W<sub>friction</sub></div>
+        <p>Friction is non-conservative — it transforms mechanical energy into heat. The mechanical energy decreases by exactly the work done against friction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDULUM DEMO -->
+<section class="ph-section" id="pendulum">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🕰️</div>
+      <h2 class="section-title">Pendulum Energy Flow</h2>
+      <p class="section-sub">Watch KE and PE swap continuously — total energy stays constant</p>
+    </div>
+    <div class="pendulum-layout">
+      <canvas id="pendulumCanvas" width="420" height="320"></canvas>
+      <div class="pendulum-info">
+        <div class="pend-energy-display">
+          <div class="ped-row">
+            <div class="ped-label ke-label">KE</div>
+            <div class="ped-bar-wrap"><div class="ped-bar ke-pbar" id="pendKeBar"></div></div>
+            <div class="ped-val" id="pendKeVal">0 J</div>
+          </div>
+          <div class="ped-row">
+            <div class="ped-label pe-label">PE</div>
+            <div class="ped-bar-wrap"><div class="ped-bar pe-pbar" id="pendPeBar"></div></div>
+            <div class="ped-val" id="pendPeVal">0 J</div>
+          </div>
+          <div class="ped-total">Total E = <span id="pendTotal">0 J</span></div>
+        </div>
+        <div class="pend-controls">
+          <div class="control-group">
+            <label>Angle <span id="pendAngleVal">45</span>°</label>
+            <input type="range" id="pendAngle" min="10" max="85" value="45"/>
+          </div>
+          <div class="control-group">
+            <label>Length <span id="pendLengthVal">1.5</span> m</label>
+            <input type="range" id="pendLength" min="0.5" max="3" step="0.1" value="1.5"/>
+          </div>
+          <div class="control-group">
+            <label>Mass <span id="pendMassVal">1.0</span> kg</label>
+            <input type="range" id="pendMassSlider" min="0.5" max="5" step="0.5" value="1"/>
+          </div>
+          <button class="btn-drop" id="pendStart" style="width:100%;margin-top:10px">▶ Start</button>
+          <button class="btn-reset" id="pendStop" style="width:100%;margin-top:6px">⏹ Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ph-footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">🌍 <strong>GLOBE</strong></a>
+    <p class="footer-tagline">From our planet to the laws of the universe — every concept explored.</p>
+    <p class="footer-credit">Physics content based on classical mechanics (Newtonian). Simulations are idealised (no friction/air resistance).</p>
+  </div>
+</footer>
+
+<script src="physics.js"></script>
+</body>
+</html>

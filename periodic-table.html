@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Periodic Table — GLOBE | All 118 Elements</title>
+<meta name="description" content="Explore all 118 chemical elements — history, properties, uses, and fun facts. Part of the GLOBE explorer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>⚗️</text></svg>"/>
+<link rel="stylesheet" href="periodic-table.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="pt-nav" id="ptNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <span>🌍</span>
+      <span class="logo-text">GLOBE</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">🌍 Earth</a>
+      <a href="solar-system.html">🪐 Solar System</a>
+      <a href="#table" class="active">⚗️ Periodic Table</a>
+      <a href="physics.html">⚡ Physics</a>
+      <a href="microscope.html">🔬 Microscope</a>
+      <a href="volcano.html">🌋 Volcano</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">🌍 Earth</a>
+    <a href="solar-system.html" onclick="closeMobileMenu()">🪐 Solar System</a>
+    <a href="#table" onclick="closeMobileMenu()">⚗️ Periodic Table</a>
+    <a href="physics.html" onclick="closeMobileMenu()">⚡ Physics</a>
+    <a href="microscope.html" onclick="closeMobileMenu()">🔬 Microscope</a>
+    <a href="volcano.html" onclick="closeMobileMenu()">🌋 Volcano</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-hero" id="home">
+  <div class="pt-hero-particles" id="ptParticles"></div>
+  <div class="pt-hero-content">
+    <div class="pt-hero-icon">⚗️</div>
+    <h1 class="pt-hero-title">The <span class="gradient-text">Periodic Table</span></h1>
+    <p class="pt-hero-sub">118 Elements · 7 Periods · 18 Groups · The Language of Matter</p>
+    <div class="pt-hero-stats">
+      <div class="hstat"><span class="hstat-n">118</span><span class="hstat-l">Elements</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">94</span><span class="hstat-l">Natural</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">24</span><span class="hstat-l">Synthetic</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">1869</span><span class="hstat-l">Year Founded</span></div>
+    </div>
+    <a class="pt-cta" href="#table">Explore Elements ↓</a>
+  </div>
+</section>
+
+<!-- HISTORY BANNER -->
+<section class="pt-history">
+  <div class="container">
+    <div class="history-card">
+      <div class="history-portrait">🧪</div>
+      <div class="history-text">
+        <h2>Dmitri Mendeleev's Great Insight</h2>
+        <p>In 1869, Russian chemist Dmitri Mendeleev arranged the 63 known elements by atomic mass and observed <strong>repeating ("periodic") patterns</strong> in their properties. He left gaps for undiscovered elements — and predicted their properties with startling accuracy. When gallium (1875), scandium (1879), and germanium (1886) were found exactly as he described, the periodic table became science's most powerful organisational tool.</p>
+        <div class="history-chips">
+          <span class="hchip">📅 1869 — Mendeleev's first table</span>
+          <span class="hchip">⚛️ 1913 — Moseley orders by atomic number</span>
+          <span class="hchip">🔬 1940 — First synthetic transuraniums</span>
+          <span class="hchip">🏆 2016 — Elements 113–118 confirmed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<section class="pt-controls" id="table">
+  <div class="container">
+    <div class="controls-row">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="pt-search" id="ptSearch" placeholder="Search element, symbol, or property…" autocomplete="off"/>
+        <button class="search-clear" id="ptSearchClear">✕</button>
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+    </div>
+    <!-- Legend -->
+    <div class="pt-legend" id="ptLegend"></div>
+  </div>
+</section>
+
+<!-- PERIODIC TABLE GRID -->
+<section class="pt-grid-section">
+  <div class="container-wide">
+    <div class="periodic-grid" id="periodicGrid"></div>
+  </div>
+</section>
+
+<!-- ELEMENT LIST (search results / filtered) -->
+<section class="elements-list-section" id="elementsListSection" style="display:none;">
+  <div class="container">
+    <h2 class="list-title" id="listTitle">Filtered Elements</h2>
+    <div class="elements-list-grid" id="elementsListGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">🌍 <strong>GLOBE</strong></a>
+    <p class="footer-tagline">From atoms to galaxies — every wonder explored.</p>
+    <p class="footer-credit">Data sourced from IUPAC, RSC, and public scientific knowledge.</p>
+  </div>
+</footer>
+
+<!-- ELEMENT MODAL -->
+<div class="el-modal-overlay" id="elModal">
+  <div class="el-modal-card" id="elModalCard">
+    <button class="el-modal-close" id="elModalClose">✕</button>
+    <div class="el-modal-header" id="elModalHeader">
+      <div class="el-symbol-box" id="elSymbolBox">
+        <div class="el-z" id="elZ"></div>
+        <div class="el-sym" id="elSym"></div>
+        <div class="el-mass" id="elMass"></div>
+      </div>
+      <div class="el-header-info">
+        <div class="el-cat-badge" id="elCatBadge"></div>
+        <h2 class="el-name" id="elName"></h2>
+        <div class="el-quick-stats" id="elQuickStats"></div>
+      </div>
+    </div>
+    <div class="el-modal-body" id="elModalBody"></div>
+  </div>
+</div>
+
+<script src="periodic-table-data.js"></script>
+<script src="periodic-table.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Microscope — GLOBE | Cell Biology & Microscopy</title>
+<meta name="description" content="Explore the world of microscopy — cell types, microscope technologies, the scale of life from atom to human, and landmark biological discoveries."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🔬</text></svg>"/>
+<link rel="stylesheet" href="microscope.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="mc-nav" id="mcNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <span>🔬</span><span class="logo-text">GLOBE</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">🌍 Earth</a>
+      <a href="solar-system.html">🪐 Solar System</a>
+      <a href="periodic-table.html">⚗️ Periodic Table</a>
+      <a href="physics.html">⚡ Physics</a>
+      <a href="volcano.html">🌋 Volcano</a>
+      <a href="#hero" class="active">🔬 Microscope</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">🌍 Earth</a>
+    <a href="solar-system.html" onclick="closeMobileMenu()">🪐 Solar System</a>
+    <a href="periodic-table.html" onclick="closeMobileMenu()">⚗️ Periodic Table</a>
+    <a href="physics.html" onclick="closeMobileMenu()">⚡ Physics</a>
+    <a href="volcano.html" onclick="closeMobileMenu()">🌋 Volcano</a>
+    <a href="#hero" onclick="closeMobileMenu()">🔬 Microscope</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="mc-hero" id="hero">
+  <div class="mc-hero-bg" id="mcHeroBg"></div>
+  <div class="mc-hero-content">
+    <div class="mc-hero-icon">🔬</div>
+    <h1 class="mc-hero-title">The World Beneath <span class="gradient-text">Our Eyes</span></h1>
+    <p class="mc-hero-sub">Everything you see is built from structures too small to observe without a microscope. Dive into cells, organelles, microbes and the breathtaking scale of life — from the atom up to you.</p>
+    <div class="mc-hero-stats">
+      <div class="mhstat"><span class="mhstat-n">10 µm</span><span class="mhstat-l">Avg. Cell Size</span></div>
+      <div class="mhstat-div"></div>
+      <div class="mhstat"><span class="mhstat-n">37T</span><span class="mhstat-l">Cells in Body</span></div>
+      <div class="mhstat-div"></div>
+      <div class="mhstat"><span class="mhstat-n">0.1 nm</span><span class="mhstat-l">Atom Size</span></div>
+      <div class="mhstat-div"></div>
+      <div class="mhstat"><span class="mhstat-n">400×</span><span class="mhstat-l">Light Microscope</span></div>
+    </div>
+    <a class="mc-cta" href="#cells">Explore the Micro World ↓</a>
+  </div>
+</section>
+
+<!-- CELL EXPLORER -->
+<section class="mc-section" id="cells">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🧫</div>
+      <h2 class="section-title">Cell Explorer</h2>
+      <p class="section-sub">Click any cell type to reveal its structure, function and where it lives in your body</p>
+    </div>
+    <div class="cell-tabs" id="cellTabs"></div>
+    <div class="cell-detail-card" id="cellDetail"></div>
+  </div>
+</section>
+
+<!-- SCALE EXPLORER -->
+<section class="mc-section scale-section" id="scale">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">📏</div>
+      <h2 class="section-title">Scale of Life</h2>
+      <p class="section-sub">Drag the slider to journey from the smallest known particles to the human body</p>
+    </div>
+    <div class="scale-layout">
+      <div class="scale-viewer">
+        <div class="scale-display" id="scaleDisplay">
+          <div class="scale-icon" id="scaleIcon">⚛️</div>
+          <div class="scale-name" id="scaleName">Atom</div>
+          <div class="scale-size" id="scaleSize">0.1 nm</div>
+          <div class="scale-desc" id="scaleDesc">The fundamental unit of matter. A hydrogen atom is ~0.1 nanometres wide — you could line up 10 million of them across a single millimetre.</div>
+        </div>
+        <div class="scale-track">
+          <input type="range" id="scaleSlider" min="0" max="9" step="1" value="0"/>
+          <div class="scale-labels">
+            <span>Atom</span>
+            <span>Human</span>
+          </div>
+        </div>
+        <div class="scale-markers" id="scaleMarkers"></div>
+      </div>
+      <div class="scale-compare-bar">
+        <div class="scale-bar-title">Relative Size Comparison</div>
+        <div class="scale-bars" id="scaleBars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MICROSCOPE TYPES -->
+<section class="mc-section" id="types">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🔭</div>
+      <h2 class="section-title">Microscope Technologies</h2>
+      <p class="section-sub">Four revolutionary instruments that changed our understanding of life</p>
+    </div>
+    <div class="types-grid" id="typesGrid"></div>
+  </div>
+</section>
+
+<!-- ORGANELLES -->
+<section class="mc-section" id="organelles">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🫀</div>
+      <h2 class="section-title">Inside a Cell</h2>
+      <p class="section-sub">The organelles that make every living cell function like a tiny city</p>
+    </div>
+    <div class="organelles-grid" id="organellesGrid"></div>
+  </div>
+</section>
+
+<!-- DISCOVERIES -->
+<section class="mc-section" id="discoveries">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-emoji">🏆</div>
+      <h2 class="section-title">Landmark Discoveries</h2>
+      <p class="section-sub">Moments when the microscope changed science forever</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="mc-footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html">🔬 <strong>GLOBE</strong></a>
+    <p class="footer-tagline">From atoms to galaxies — every scale of science, explored.</p>
+    <p class="footer-credit">Biology content based on established cell biology (Alberts et al.). Scale data sourced from NIST and NIH.</p>
+  </div>
+</footer>
+
+<script src="microscope.js"></script>
+</body>
+</html>
